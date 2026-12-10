@@ -67,6 +67,14 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .res b{display:block;font-weight:600;line-height:1.25}
 .res small{display:block;color:#5f6368;font-size:12px}
 .rank{margin-left:auto;font:600 13px "Martian Mono",monospace;background:var(--deep);color:var(--lime);border-radius:8px;padding:4px 8px}
+.ph b{display:block;font-size:20px;letter-spacing:-.02em}
+.ph small{color:#5f6368;font-size:12px}
+.plist{flex:1;overflow:hidden;position:relative;-webkit-mask-image:linear-gradient(transparent,#000 8%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 8%,#000 88%,transparent)}
+.pl{display:flex;flex-direction:column;gap:4px;animation:up 38s linear infinite}
+@keyframes up{to{transform:translateY(-50%)}}
+.phone:hover .pl{animation-play-state:paused}
+.res.top1{background:#F2FBD6;outline:2px solid var(--lime);outline-offset:-2px}
+.res .rank.mut{background:#E8EAED;color:#202124}
 .sk{height:9px;border-radius:5px;background:#E8EAED;margin:5px 0}
 .res .icon{width:48px;height:48px;border-radius:12px}
 .res .ghosticon{width:48px;height:48px;border-radius:12px;background:#E8EAED;flex:none}
@@ -180,7 +188,7 @@ html.rv .g.r.in{transform:none}
 @media(max-width:760px){.links{display:none}}
 @media(max-width:480px){nav .cv{display:none!important}}
 @media(max-width:600px){.qual{grid-template-columns:minmax(0,1fr)}.q{min-height:0}.feat{grid-template-columns:minmax(0,1fr)}.feat .app:nth-child(3){display:flex}.why{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.res.us{animation:none}.btn,.app,.fan span{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.track,.res.us,.pl{animation:none}.btn,.app,.fan span{transition:none}}
 </style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rv")}catch(e){}</script>
 </head>
@@ -206,12 +214,8 @@ html.rv .g.r.in{transform:none}
       <div class="btns"><a class="btn" href="#work"><span class="ru">Смотреть работы</span><span class="en">See the work</span><span class="uk">Дивитися роботи</span></a><a class="btn ghost" href="https://t.me/fairsoul_uxui">Telegram</a></div>
     </div>
     <div class="phone" aria-hidden="true"><div class="screen">
-      <div class="sbar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>chicken road</span></div>
-      <div class="res us" id="hero-app"></div>
-      <div class="res"><span class="ghosticon"></span><div style="flex:1"><div class="sk" style="width:80%"></div><div class="sk" style="width:50%"></div></div></div>
-      <div class="res"><span class="ghosticon"></span><div style="flex:1"><div class="sk" style="width:65%"></div><div class="sk" style="width:40%"></div></div></div>
-      <div class="res"><span class="ghosticon"></span><div style="flex:1"><div class="sk" style="width:72%"></div><div class="sk" style="width:46%"></div></div></div>
-      <div class="res"><span class="ghosticon"></span><div style="flex:1"><div class="sk" style="width:58%"></div><div class="sk" style="width:36%"></div></div></div>
+      <div class="ph"><b><span class="ru">Мои приложения</span><span class="en">My apps</span><span class="uk">Мої застосунки</span></b><small>Google Play</small></div>
+      <div class="plist"><div class="pl" id="plist"></div></div>
     </div></div>
   </div>
   <div class="ticker" aria-label="Keywords at #1"><div class="track" id="ticker"></div></div>
@@ -312,17 +316,21 @@ const M={
 846:['1Z-ZSDKvBefTC8h7fsNLiSPvViRHGl01lJDTCw4q3Ovc0GLsQS8s0KoIRo0oDFzQVziPgJU4TlbE-K1iyH9DxQ'],
 4935:['h0GYbkdRlcolYYRUJjlkkb1Yj5M4Q9saY2spd81yoMwXKBc1KLzH0XjmeKD4hB8wymZBv6TfOUmUV4gKWunjag'],
 8075:['AEecphaud0-Nm_I8mOnIy82JBnc6KGCFIrb6g87g4kJzMHeY_E3tcMdfap683AIXcyv-lDOM2HgLVDNyhw9ydfwnRq0sTJ2JcNQ'],
+4938:['keNJjhqVHF0fMwzm497fG_FZ29gEN-Be6XOrXNET3x1OasRk-GkzUbcfSgqqTU-AUL09kyb6WV9e-YrUIce7cA'],
+8668:['FzOgCiZoo1hldg0dI6usF2FHjqfEyLWPEKbO_-0A-RdV8Ss9PyRPWWuQh8DmMz0fnKwwxTx5BoSnSzmBrKzO'],
+449:['NXYENmlttaItzoMQrgkjfrYETu5dEJWGR_qgIUBbjMdC8jlkgEBz9Zj9BcERADWWF0mI9ug6l803q1rdN2L9_g'],
 5149:['CbaXsqKGvZCRYh7l5OawYaT9m2zIbauOmXus_6OMo5ezNR1jcipayZ-JbVhuxxmev6V8gP3er9okeRHBE8kY']};
 const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',810:'com.evolution.desk.the.cvc',4612:'com.pop.pattern.my.chh',5123:'com.speak.sea.the.let.scc',5258:'com.verse.wrinkle.jfc',446:'com.boredom.dispel.tasking.cf',261:'com.timeline.trace.mood.my.cx',448:'com.letters.in.lost.spy.word.cc',846:'com.colors.the.sort.quest.color.ccmbc',4935:'com.alerts.health.formula.vitamin.cbc',8075:'com.bingo.generation.the.fys',5149:'com.solver.riddles.math.sequence.ghf'};
 const COL=['var(--lime)','var(--orange)','var(--lilac)'];
-const icon=(id,n,i)=>`<span class="icon" style="background:${COL[i%3]}">${n.replace(/[^A-Za-z0-9]/g,'').slice(0,2)}<img src="${IMG+M[id][0]}=w128-h128" alt="" loading="lazy" onerror="this.remove()"></span>`;
+const isrc=id=>id==='vpn'?'img/vpn-icon.webp':IMG+M[id][0]+'=w128-h128';
+const icon=(id,n,i)=>`<span class="icon" style="background:${COL[i%3]}">${n.replace(/[^A-Za-zА-Яа-я0-9]/g,'').slice(0,2)}<img src="${isrc(id)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
 
 const BR={445:'1xbet',447:'chicken road',810:'1xbet'};
 /* id, name, keyword, best place, countries at #1, days in top 10, lifetime months */
 const all=[
  [445,'1xBet App','1xbet',1,['KZ','RU','IN','UZ','ID','CO','EG'],11,6],
  [447,'Chicken Road Casino','chicken road',1,['IT','DE','FR','ES','IN'],20,5],
- [810,'1xBet: Real Betting','pocket option',1,['US','ID','DE','IT','PK'],35,5],
+ [810,'1xBet: Real Betting','pocket option',1,['US','ID','DE','IT','PK'],12,5],
  [4612,'bet365 Sports Betting','bet365',1,['IT','BR'],20,0],
  [5123,'Quotex: Binary Options','quotex',1,['ID'],25,0],
  [5258,'Superbet: Real Money Betting','superbet',1,['BR'],13,0],
@@ -336,20 +344,25 @@ const all=[
 const mo=m=>m?bi(m+(m<5?' месяца':' месяцев'),m+' months',m+(m<5?' місяці':' місяців')):'—';
 const nC=n=>bi(n===1?'в 1 стране':'в '+n+' странах',n===1?'in 1 country':'in '+n+' countries',n===1?'в 1 країні':'у '+n+' країнах');
 
-const h=all[1];
-document.getElementById('hero-app').innerHTML=`${icon(h[0],h[1],0)}<div><b>${h[1]}</b><small>4,7 ★</small></div><span class="rank">#1</span>`;
+const mine=[["vpn", "ВПН для Телеграма", "#1 RU", 1], [448, "Chicken Road 2", "#1 IT", 0], [5258, "Superbet", "#1 BR", 0], [4612, "bet365", "#1 IT", 0], [4935, "Betano", "#2 AR", 0], [445, "1xBet", "#1 KZ", 0], [5149, "Ставки на спорт", "#3 KZ", 0], [4938, "Игровые автоматы", "", 0], [8075, "Tower Rush", "#2 IT", 0], [8668, "Mercado Casino", "", 0], [449, "Olymp Trade", "#3 ID", 0]];
+const prow=mine.map(([id,n,r,t],i)=>`<div class="res${t?' top1':''}">${icon(id,n,i)}<div><b>${n}</b><small>Google Play</small></div>${r?`<span class="rank${t?'':' mut'}">${r}</span>`:''}</div>`).join('');
+document.getElementById('plist').innerHTML=prow+prow;
 
 const wins=[['chicken road','IT'],['1xbet','KZ'],['bet365','BR'],['superbet','BR'],['quotex','ID'],['pocket option','US'],['chicken road','DE'],['1xbet','UZ'],['bet365','IT'],['chicken road','ES'],['1xbet','CO'],['pocket option','DE'],['chicken road','FR'],['1xbet','EG']];
 const tick=wins.map(([k,c])=>`<span><b>#1</b>${k}<i>${c}</i></span>`).join('');
 document.getElementById('ticker').innerHTML=tick+tick;
 
-document.getElementById('feat').innerHTML=all.slice(0,3).map(([id,n,k,bp,one,d,m],i)=>`
+const shots=id=>id==='vpn'?[1,2,3].map(n=>`img/vpn-${n}.webp`):M[id].slice(1,4).map(u=>IMG+u+'=h480');
+const F=[
+ {id:'vpn',n:'ВПН для Телеграма',sub:'Google Play',rank:bi('в России','in Russia','в Росії'),geo:['RU'],a:[bi('Установок','Installs','Встановлень'),'1M+'],b:[bi('Место','Rank','Місце'),'#1']},
+ ...[447,810].map(id=>{const [,n,k,bp,one,d,m]=all.find(x=>x[0]===id);return {id,n,sub:BR[id]||k,rank:nC(one.length),geo:one,a:[bi('Дней в топ-10','Days in top 10'),d],b:[bi('Срок жизни','Lifetime'),mo(m)]}})];
+document.getElementById('feat').innerHTML=F.map((f,i)=>`
  <article class="app">
-  <div class="top">${icon(id,n,i)}<div><b>${n}</b><small>${BR[id]||k}</small></div></div>
-  <div class="fan">${M[id].slice(1,4).map(u=>`<span><img src="${IMG+u}=h480" alt="" loading="lazy" onerror="this.remove()"></span>`).join('')}</div>
-  <div class="pos"><span class="n">#1</span><span>${nC(one.length)}</span></div>
-  <div class="geo">${one.map(g=>`<i>${g}</i>`).join('')}</div>
-  <dl><div><dt>${bi('Дней в топ-10','Days in top 10')}</dt><dd>${d}</dd></div><div><dt>${bi('Срок жизни','Lifetime')}</dt><dd>${mo(m)}</dd></div></dl>
+  <div class="top">${icon(f.id,f.n,i)}<div><b>${f.n}</b><small>${f.sub}</small></div></div>
+  <div class="fan">${shots(f.id).map(u=>`<span><img src="${u}" alt="" loading="lazy" onerror="this.remove()"></span>`).join('')}</div>
+  <div class="pos"><span class="n">#1</span><span>${f.rank}</span></div>
+  <div class="geo">${f.geo.map(g=>`<i>${g}</i>`).join('')}</div>
+  <dl><div><dt>${f.a[0]}</dt><dd>${f.a[1]}</dd></div><div><dt>${f.b[0]}</dt><dd>${f.b[1]}</dd></div></dl>
  </article>`).join('');
 document.getElementById('rows').innerHTML=all.map(([id,n,k,bp,one,d,m],i)=>`<tr><td>${i+1}</td><td><div class="nm">${icon(id,n,i)}<div>${n}<small class="pkg">${PKG[id]}</small></div></div></td><td><span class="kw"><b>#${bp}</b><span>${k} · ${one.join(', ')}</span></span></td><td>${d}</td><td>${mo(m)}</td></tr>`).join('');
 
