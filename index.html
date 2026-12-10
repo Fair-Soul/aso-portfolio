@@ -337,7 +337,7 @@ const all=[
 const mo=m=>m?bi(m+(m<5?' месяца':' месяцев'),m+' months',m+(m<5?' місяці':' місяців')):'—';
 const nC=n=>bi(n===1?'в 1 стране':'в '+n+' странах',n===1?'in 1 country':'in '+n+' countries',n===1?'в 1 країні':'у '+n+' країнах');
 
-const mine=[[448, "Chicken Road 2", "#1 IT", 1], [5258, "Superbet", "#1 BR", 0], [4612, "bet365", "#1 IT", 0], [4935, "Betano", "#2 AR", 0], [445, "1xBet", "#1 KZ", 0], [5149, "Ставки на спорт", "#3 KZ", 0], [4938, "Игровые автоматы", "", 0], [8075, "Tower Rush", "#2 IT", 0], ["olympus", "Gates of Olympus", "", 0], [8668, "Mercado Casino", "", 0], [449, "Olymp Trade", "#3 ID", 0], ["vpn", "ВПН для Телеграма", "#1 RU", 0], ["ai", "AI Video Maker: Cora", "", 0], ["led", "RGB LED Controller", "", 0], ["qr", "Scan QR: QR Code Maker", "", 0]];
+const mine=[[448, "Chicken Road 2", "#1 IT", 1], [5258, "Superbet", "#1 BR", 0], [4612, "bet365", "#1 IT", 0], [4935, "Betano", "#2 AR", 0], [445, "1xBet", "#1 KZ", 0], [5149, "Ставки на спорт", "#3 KZ", 0], [4938, "Игровые автоматы", "", 0], [8075, "Tower Rush", "#2 IT", 0], ["olympus", "Gates of Olympus", "#2 BR", 0], [8668, "Mercado Casino", "#2 BR·MX", 0], [449, "Olymp Trade", "#3 ID", 0], ["vpn", "ВПН для Телеграма", "#1 RU", 0], ["ai", "AI Video Maker: Cora", "", 0], ["led", "RGB LED Controller", "", 0], ["qr", "Scan QR: QR Code Maker", "", 0]];
 const prow=mine.map(([id,n,r,t],i)=>`<div class="res${t?' top1':''}">${icon(id,n,i)}<div><b>${n}</b><small>${ADV.includes(id)?bi('консультировал','advised','консультував'):'Google Play'}</small></div>${r?`<span class="rank${t?'':' mut'}">${r}</span>`:''}</div>`).join('');
 document.getElementById('plist').innerHTML=prow+prow;
 
