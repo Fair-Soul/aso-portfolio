@@ -300,7 +300,7 @@ const bi=(r,e,u)=>`<span class="ru">${r}</span><span class="en">${e}</span><span
 
 const IMG='https://play-lh.googleusercontent.com/';
 const M={
-810:['s7iNaxw-5B2H2-6MH_Y2GZNPdAf74Qai8cBHO_pRBFMeI4sa3hUXVdm9f7uUxFWMYGFWkruFe6IvzT330ZJA5g','DOMAXzxrA4k3A8dsDKCu4EtLa_yOv1fPLOv_V_cKVHWaYxxdqsG_qfdQbfxYbh9KaMt0qxd2gp6JHTC_3-yN6w','0UOQxc6-r1Bvo2fVOS7XAN9HLcA3H0bYXJidBfkefOu2fqDLHKoeAFr7bjpMbhUTX82dLnu5jgO7tGKrGYP-8vg','UYRglHIZjzGEV3jLm7BvnzK_0amTGdB04G-1ElWNzumlKF38HBxhjshQ5IVtqULKMqoVeRM1rIQXVB0AuGf9ZQ'],
+810:['s7iNaxw-5B2H2-6MH_Y2GZNPdAf74Qai8cBHO_pRBFMeI4sa3hUXVdm9f7uUxFWMYGFWkruFe6IvzT330ZJA5g','BsP9WXCUj_-yU9LxtFX7HFALMwhIfv4gAUyMFMlaCjWeJngm4PIupEH7Mkv7D8NBTk_3Tc9Wg5GBjfhkoQESaQ','wyCc2lthmZNnebVtcEPWNHkjjUYRDyEacboeTxw7FbaSS8mcwFIA1c9jkD8Ty9fl9ZFzN2yDyCSulVRrBIBuKPk','9kwd3-rfdC-Svh3xy9z-X-QzmUcn2dZMyqBAu4Nb1kzb9DlW_3TPPa85yjiAKU6_NtS5H54dzffUjnz6N9mL'],
 5123:['PkkPFrEsoRTPit2B3HsCn_ks33NmIktcbrvRMS7trpH9eVIpsO8uM-CMGCoWfi6_Vz5eyVkN-ON-DdF5W_FIkw'],
 4612:['NsGIVgQJRwNlv16NuRlkgdSShO-qTcXodkN7OWoGVvFOtY2mLn9uCJWlcenTpfJ4mUIWAaKfLP-XvL4_IglP'],
 447:['ElPliHHxESa0F46EqzEiZdHBPoy2CdPGSXRQOx2l8sUlmxB_UtRLU4uVF8MQZ9MrKBF5nTxXD5k12icfn4ZH','Dy790B0cl9MqxdZNxa1sslCT8U-TYTVPPwu8e16vZaclooz9q6YEZHmKQEDHqdqsnVuIR8_jp0oWkbkMu_fXRz4','ZWwfYeySR5s22CqXX3Li9FJ7rYHAby0JiXYnfMRRsG9Knjq2ZFW_NOYJocPF18JaMc3SfADI7wYwt-1VuxoP','171lzBmRKWGejCJJMGHZrLWUfqig03Yg0Smzek4JSurIoxIAnCn0yKtMo9CzDi4xgL_fjIsHqdHzohQh6zEO38o'],
@@ -317,6 +317,7 @@ const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',8
 const COL=['var(--lime)','var(--orange)','var(--lilac)'];
 const icon=(id,n,i)=>`<span class="icon" style="background:${COL[i%3]}">${n.replace(/[^A-Za-z0-9]/g,'').slice(0,2)}<img src="${IMG+M[id][0]}=w128-h128" alt="" loading="lazy" onerror="this.remove()"></span>`;
 
+const BR={445:'1xbet',447:'chicken road',810:'1xbet'};
 /* id, name, keyword, best place, countries at #1, days in top 10, lifetime months */
 const all=[
  [445,'1xBet App','1xbet',1,['KZ','RU','IN','UZ','ID','CO','EG'],11,6],
@@ -344,7 +345,7 @@ document.getElementById('ticker').innerHTML=tick+tick;
 
 document.getElementById('feat').innerHTML=all.slice(0,3).map(([id,n,k,bp,one,d,m],i)=>`
  <article class="app">
-  <div class="top">${icon(id,n,i)}<div><b>${n}</b><small>«${k}»</small></div></div>
+  <div class="top">${icon(id,n,i)}<div><b>${n}</b><small>${BR[id]||k}</small></div></div>
   <div class="fan">${M[id].slice(1,4).map(u=>`<span><img src="${IMG+u}=h480" alt="" loading="lazy" onerror="this.remove()"></span>`).join('')}</div>
   <div class="pos"><span class="n">#1</span><span>${nC(one.length)}</span></div>
   <div class="geo">${one.map(g=>`<i>${g}</i>`).join('')}</div>
