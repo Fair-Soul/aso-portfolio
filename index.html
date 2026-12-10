@@ -135,7 +135,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 /* examples */
 .icon{width:56px;height:56px;border-radius:14px;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-weight:800;color:var(--deep);font-size:18px}
 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.feat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-bottom:20px}
+.feat{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:20px}
 .app{background:var(--card);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:18px;transition:transform .2s}
 .app:hover{transform:translateY(-4px)}
 .app .top{display:flex;gap:14px;align-items:center}
@@ -229,11 +229,11 @@ html.rv .q.r.in{transform:none}
 html.rv .g.r{transform:translateX(60px)}
 html.rv .g.r.in{transform:none}
 @media(prefers-reduced-motion:reduce){html.rv .r{opacity:1;transform:none;transition:none}}
-@media(max-width:1000px){.qual{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .app:nth-child(3){display:none}}
+@media(max-width:1000px){.qual{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:900px){.hero,.tool,.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(84%,300px);margin-top:20px}}
 @media(max-width:760px){.links{display:none}}
 @media(max-width:480px){nav .cv{display:none!important}nav .wrap{flex-wrap:nowrap;gap:12px}nav .me>span:not(.ico){display:none}.vs{grid-template-columns:repeat(3,1fr);row-gap:14px}}
-@media(max-width:600px){.qual{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.feat .app:nth-child(3){display:flex}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(max-width:600px){.qual{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viz *,.viz *:before,.viz *:after{transition:none!important}.bar i{transition:none;transform:none}.track,.res.us,.pl{animation:none}.btn,.app,.fan span{transition:none}}
 </style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rv")}catch(e){}</script>
@@ -343,7 +343,6 @@ const bi=(r,e,u)=>`<span class="ru">${r}</span><span class="en">${e}</span><span
 
 const IMG='https://play-lh.googleusercontent.com/';
 const M={
-810:['s7iNaxw-5B2H2-6MH_Y2GZNPdAf74Qai8cBHO_pRBFMeI4sa3hUXVdm9f7uUxFWMYGFWkruFe6IvzT330ZJA5g','BsP9WXCUj_-yU9LxtFX7HFALMwhIfv4gAUyMFMlaCjWeJngm4PIupEH7Mkv7D8NBTk_3Tc9Wg5GBjfhkoQESaQ','wyCc2lthmZNnebVtcEPWNHkjjUYRDyEacboeTxw7FbaSS8mcwFIA1c9jkD8Ty9fl9ZFzN2yDyCSulVRrBIBuKPk','9kwd3-rfdC-Svh3xy9z-X-QzmUcn2dZMyqBAu4Nb1kzb9DlW_3TPPa85yjiAKU6_NtS5H54dzffUjnz6N9mL'],
 5123:['PkkPFrEsoRTPit2B3HsCn_ks33NmIktcbrvRMS7trpH9eVIpsO8uM-CMGCoWfi6_Vz5eyVkN-ON-DdF5W_FIkw'],
 4612:['NsGIVgQJRwNlv16NuRlkgdSShO-qTcXodkN7OWoGVvFOtY2mLn9uCJWlcenTpfJ4mUIWAaKfLP-XvL4_IglP'],
 447:['ElPliHHxESa0F46EqzEiZdHBPoy2CdPGSXRQOx2l8sUlmxB_UtRLU4uVF8MQZ9MrKBF5nTxXD5k12icfn4ZH','Dy790B0cl9MqxdZNxa1sslCT8U-TYTVPPwu8e16vZaclooz9q6YEZHmKQEDHqdqsnVuIR8_jp0oWkbkMu_fXRz4','ZWwfYeySR5s22CqXX3Li9FJ7rYHAby0JiXYnfMRRsG9Knjq2ZFW_NOYJocPF18JaMc3SfADI7wYwt-1VuxoP','171lzBmRKWGejCJJMGHZrLWUfqig03Yg0Smzek4JSurIoxIAnCn0yKtMo9CzDi4xgL_fjIsHqdHzohQh6zEO38o'],
@@ -361,18 +360,17 @@ const M={
 5149:['CbaXsqKGvZCRYh7l5OawYaT9m2zIbauOmXus_6OMo5ezNR1jcipayZ-JbVhuxxmev6V8gP3er9okeRHBE8kY']};
 M.ai=['YKfKfhTyk-1VldUiLInRnGWQf3g1KtGK3xrBRUSsEtMAi9Nib5FumQ3GQB25nRYDx8Gynr_bCe-xMgmRBSTk-Q'];M.led=['Ui3IMSNg5Nf0dLn8GWoUNEw5p0Ku1Cf2yeIQxmjQYvtOXXwmZ4RU0eRC7VbZO2aj9LzAO7CJMCMfBNeECXNt6Q'];M.qr=['GwtXAPMbIpQyxh4prD3fo2rc6_6UJ9asgVJSSaNG-D4RY9klqxtLsQjuGKJeiltGEHLOtLyyCXNbnrHURnDv'];
 const ADV=['vpn','ai','led','qr'];
-const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',810:'com.evolution.desk.the.cvc',4612:'com.pop.pattern.my.chh',5123:'com.speak.sea.the.let.scc',5258:'com.verse.wrinkle.jfc',446:'com.boredom.dispel.tasking.cf',261:'com.timeline.trace.mood.my.cx',448:'com.letters.in.lost.spy.word.cc',846:'com.colors.the.sort.quest.color.ccmbc',4935:'com.alerts.health.formula.vitamin.cbc',8075:'com.bingo.generation.the.fys',5149:'com.solver.riddles.math.sequence.ghf'};
+const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',4612:'com.pop.pattern.my.chh',5123:'com.speak.sea.the.let.scc',5258:'com.verse.wrinkle.jfc',446:'com.boredom.dispel.tasking.cf',261:'com.timeline.trace.mood.my.cx',448:'com.letters.in.lost.spy.word.cc',846:'com.colors.the.sort.quest.color.ccmbc',4935:'com.alerts.health.formula.vitamin.cbc',8075:'com.bingo.generation.the.fys',5149:'com.solver.riddles.math.sequence.ghf'};
 const COL=['var(--lime)','var(--orange)','var(--lilac)'];
 const LOC={vpn:'ic-vpn',4938:'ic-slots',8075:'ic-tower',olympus:'ic-olympus'};
 const isrc=id=>LOC[id]?`img/${LOC[id]}.webp`:IMG+M[id][0]+'=w128-h128';
 const icon=(id,n,i)=>`<span class="icon" style="background:${COL[i%3]}">${n.replace(/[^A-Za-zА-Яа-я0-9]/g,'').slice(0,2)}<img src="${isrc(id)}" alt="" loading="lazy" onerror="this.remove()"></span>`;
 
-const BR={445:'1xbet',447:'chicken road',810:'1xbet'};
+const BR={445:'1xbet',447:'chicken road'};
 /* id, name, keyword, best place, countries at #1, days in top 10, lifetime months */
 const all=[
  [445,'1xBet App','1xbet',1,['KZ','RU','IN','UZ','ID','CO','EG'],11,6],
  [447,'Chicken Road Casino','chicken road',1,['IT','DE','FR','ES','IN'],20,5],
- [810,'1xBet: Real Betting','pocket option',1,['US','ID','DE','IT','PK'],12,5],
  [4612,'bet365 Sports Betting','bet365',1,['IT','BR'],20,0],
  [5123,'Quotex: Binary Options','quotex',1,['ID'],25,0],
  [5258,'Superbet: Real Money Betting','superbet',1,['BR'],13,0],
@@ -396,7 +394,7 @@ document.getElementById('ticker').innerHTML=tick+tick;
 
 const shots=id=>id==='vpn'?[1,2,3].map(n=>`img/vpn-${n}.webp`):M[id].slice(1,4).map(u=>IMG+u+'=h480');
 const F=[
- ...[447,810].map(id=>{const [,n,k,bp,one,d,m]=all.find(x=>x[0]===id);return {id,n,sub:BR[id]||k,rank:nC(one.length),geo:one,a:[bi('Дней в топ-10','Days in top 10'),d],b:[bi('Срок жизни','Lifetime'),mo(m)]}}),
+ ...[447].map(id=>{const [,n,k,bp,one,d,m]=all.find(x=>x[0]===id);return {id,n,sub:BR[id]||k,rank:nC(one.length),geo:one,a:[bi('Дней в топ-10','Days in top 10'),d],b:[bi('Срок жизни','Lifetime'),mo(m)]}}),
  {id:'vpn',n:'ВПН для Телеграма',sub:bi('Google Play · консультировал','Google Play · advised','Google Play · консультував'),rank:bi('в России','in Russia','в Росії'),geo:['RU'],a:[bi('Установок','Installs','Встановлень'),'1M+'],b:[bi('Место','Rank','Місце'),'#1']}];
 document.getElementById('feat').innerHTML=F.map((f,i)=>`
  <article class="app">
