@@ -23,7 +23,7 @@ html{scroll-padding-top:80px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 a{color:inherit}
 html[data-lang=en] .ru,html[data-lang=uk] .ru,html:not([data-lang=en]) .en,html:not([data-lang=uk]) .uk{display:none!important}
-.wrap{max-width:1160px;margin:0 auto}
+.wrap{max-width:1320px;margin:0 auto}
 .band{padding-block:clamp(72px,10vw,136px);padding-inline:max(6vw,20px)}
 h1,h2,h3{font-weight:700;letter-spacing:-.03em;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.4vw,52px);max-width:15ch}
@@ -51,7 +51,7 @@ nav .btn.ghost{border-width:1.5px}
 a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
 
 /* hero */
-.hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(40px,6vw,88px);align-items:center;padding-top:clamp(40px,6vw,88px)}
+.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(40px,6vw,88px);align-items:center;padding-top:clamp(40px,6vw,88px)}
 .hero h1{font-size:clamp(44px,6.6vw,88px);max-width:11ch}
 .hero h1 em{font-style:normal;background:var(--lime);color:var(--deep);padding:0 .12em;border-radius:.14em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .hero .sub{font-size:19px}
@@ -101,13 +101,8 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .app .top{display:flex;gap:14px;align-items:center}
 .app .top b{display:block;font-size:18px;line-height:1.2}
 .app .top small{display:block;color:var(--mute);font-size:14px}
-.fan{position:relative;height:250px;margin:4px 0}
-.fan span{position:absolute;bottom:0;width:42%;aspect-ratio:9/16;border-radius:14px;overflow:hidden;background:color-mix(in srgb,var(--ink) 7%,var(--card));border:3px solid var(--card);box-shadow:0 10px 24px -12px rgba(0,0,0,.35);transition:transform .3s}
-.fan span:nth-child(1){left:4%;transform:rotate(-8deg)}
-.fan span:nth-child(2){left:29%;z-index:2;bottom:14px}
-.fan span:nth-child(3){left:54%;transform:rotate(8deg)}
-.app:hover .fan span:nth-child(1){transform:rotate(-12deg) translateX(-6px)}
-.app:hover .fan span:nth-child(3){transform:rotate(12deg) translateX(6px)}
+.fan{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fan span{aspect-ratio:9/16;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--ink) 7%,var(--card))}
 .fan img{width:100%;height:100%;object-fit:cover;display:block}
 .pos{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pos .n{font:600 15px "Martian Mono",monospace;background:var(--orange);color:var(--deep);padding:4px 10px;border-radius:8px}
@@ -121,6 +116,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .list th{font-weight:500;font-size:13px;color:var(--mute);text-align:right;padding:14px 8px;white-space:nowrap}
 .list th:nth-child(-n+3),.list td:nth-child(-n+3){text-align:left}
 .list td{padding:12px 8px;border-top:1px solid var(--rule);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pkg{display:block;font:400 12px "Martian Mono",monospace;color:var(--mute);margin-top:2px;overflow-wrap:anywhere}
 .list .icon{width:40px;height:40px;border-radius:10px;font-size:13px}
 .nm{display:flex;gap:12px;align-items:center;white-space:normal;font-weight:600}
 .kw{display:inline-flex;align-items:center;gap:8px}
@@ -144,6 +140,12 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .feats span{font-size:15px;color:#9DA2AA}
 .built{margin-top:28px;font-size:15px;color:#9DA2AA}
 
+.gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(48px,6vw,80px);padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2A2D33 transparent}
+.g{margin:0;flex:0 0 min(78%,620px);scroll-snap-align:start}
+.g.wide{flex-basis:min(92%,900px)}
+.g img{width:100%;display:block;border-radius:16px;border:1px solid #2A2D33;background:#14161A}
+.g figcaption{font-size:14px;color:#9DA2AA;margin-top:10px}
+.galnote{font-size:13px;color:#7D828A;margin-top:12px}
 /* experience */
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(40px,6vw,88px)}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
@@ -221,9 +223,9 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
 </div></section>
 
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
-  <div class="head"><h2><span class="ru">Примеры работ</span><span class="en">Examples of work</span><span class="uk">Приклади робіт</span></h2><p class="sub"><span class="ru">Несколько приложений, которые я выводил на первое место по брендовым ключам в Google Play.</span><span class="en">A few of the apps I took to #1 for brand keywords on Google Play.</span><span class="uk">Кілька застосунків, які я виводив на перше місце за брендовими ключами в Google Play.</span></p></div>
+  <div class="head"><h2><span class="ru">Примеры работ</span><span class="en">Examples of work</span><span class="uk">Приклади робіт</span></h2><p class="sub"><span class="ru">Несколько приложений, которые я выводил в топ по брендовым ключам в Google Play.</span><span class="en">A few of the apps I took to the top for brand keywords on Google Play.</span><span class="uk">Кілька застосунків, які я виводив у топ за брендовими ключами в Google Play.</span></p></div>
   <div class="feat" id="feat"></div>
-  <div class="list"><table><thead><tr><th>#</th><th><span class="ru">Приложение</span><span class="en">App</span><span class="uk">Застосунок</span></th><th><span class="ru">Ключ</span><span class="en">Keyword</span><span class="uk">Ключ</span></th><th><span class="ru">Страны на 1 месте</span><span class="en">Countries at #1</span><span class="uk">Країни на 1 місці</span></th><th><span class="ru">Дней в топ-10</span><span class="en">Days in top 10</span><span class="uk">Днів у топ-10</span></th><th><span class="ru">Срок жизни</span><span class="en">Lifetime</span><span class="uk">Термін життя</span></th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="list"><table><thead><tr><th>#</th><th><span class="ru">Приложение</span><span class="en">App</span><span class="uk">Застосунок</span></th><th><span class="ru">Лучшее место</span><span class="en">Best place</span><span class="uk">Найкраще місце</span></th><th><span class="ru">Дней в топ-10</span><span class="en">Days in top 10</span><span class="uk">Днів у топ-10</span></th><th><span class="ru">Срок жизни</span><span class="en">Lifetime</span><span class="uk">Термін життя</span></th></tr></thead><tbody id="rows"></tbody></table></div>
   <p class="note"><span class="ru">Это выборка, а не полный список. Позиции взяты из AezakmiSO за период с 15 октября по 10 декабря 2026 года.</span><span class="en">A selection, not the full list. Positions from AezakmiSO, 15 October to 10 December 2026.</span><span class="uk">Це вибірка, а не повний список. Позиції взято з AezakmiSO за період з 15 жовтня по 10 грудня 2026 року.</span></p>
 </div></section>
 
@@ -248,7 +250,10 @@ footer{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;font-s
       <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><div><b><span class="ru">Радар трендов и Trello</span><span class="en">Trend radar and Trello</span><span class="uk">Радар трендів і Trello</span></b><span class="ru">Новые фразы в нише по подсказкам и чартам, а приложения с доски Trello подтягиваются сами.</span><span class="en">New niche phrases from suggestions and charts; apps from the Trello board sync themselves.</span><span class="uk">Нові фрази в ніші з підказок і чартів, а застосунки з дошки Trello підтягуються самі.</span></div></li>
     </ul>
   </div>
-</div></section>
+</div>
+  <div class="wrap gal" id="gal"><figure class="g wide"><img src="img/aso-myapps-real.webp" alt="" loading="lazy"><figcaption><span class="ru">Мои приложения, реальные данные</span><span class="en">My apps, real data</span><span class="uk">Мої застосунки, реальні дані</span></figcaption></figure><figure class="g"><img src="img/s-overview.webp" alt="" loading="lazy"><figcaption><span class="ru">Сводка</span><span class="en">Overview</span><span class="uk">Зведення</span></figcaption></figure><figure class="g"><img src="img/s-positions.webp" alt="" loading="lazy"><figcaption><span class="ru">Позиции и выдача</span><span class="en">Positions and search results</span><span class="uk">Позиції та видача</span></figcaption></figure><figure class="g"><img src="img/s-card.webp" alt="" loading="lazy"><figcaption><span class="ru">Карточка приложения</span><span class="en">App card</span><span class="uk">Картка застосунку</span></figcaption></figure><figure class="g"><img src="img/s-niche.webp" alt="" loading="lazy"><figcaption><span class="ru">Ниша и сроки жизни</span><span class="en">Niche and lifetimes</span><span class="uk">Ніша та терміни життя</span></figcaption></figure><figure class="g"><img src="img/s-models.webp" alt="" loading="lazy"><figcaption><span class="ru">Прогнозы и модели</span><span class="en">Forecasts and models</span><span class="uk">Прогнози та моделі</span></figcaption></figure></div>
+  <p class="wrap galnote"><span class="ru">Первый скриншот с реальными данными, остальные экраны показаны на демо-данных.</span><span class="en">The first screenshot shows real data; the other screens use demo data.</span><span class="uk">Перший скриншот із реальними даними, решта екранів на демо-даних.</span></p>
+</section>
 
 <section class="band" id="experience"><div class="wrap two">
   <div>
@@ -286,7 +291,7 @@ const bi=(r,e,u)=>`<span class="ru">${r}</span><span class="en">${e}</span><span
 
 const IMG='https://play-lh.googleusercontent.com/';
 const M={
-810:['s7iNaxw-5B2H2-6MH_Y2GZNPdAf74Qai8cBHO_pRBFMeI4sa3hUXVdm9f7uUxFWMYGFWkruFe6IvzT330ZJA5g','BsP9WXCUj_-yU9LxtFX7HFALMwhIfv4gAUyMFMlaCjWeJngm4PIupEH7Mkv7D8NBTk_3Tc9Wg5GBjfhkoQESaQ','wyCc2lthmZNnebVtcEPWNHkjjUYRDyEacboeTxw7FbaSS8mcwFIA1c9jkD8Ty9fl9ZFzN2yDyCSulVRrBIBuKPk','9kwd3-rfdC-Svh3xy9z-X-QzmUcn2dZMyqBAu4Nb1kzb9DlW_3TPPa85yjiAKU6_NtS5H54dzffUjnz6N9mL'],
+810:['s7iNaxw-5B2H2-6MH_Y2GZNPdAf74Qai8cBHO_pRBFMeI4sa3hUXVdm9f7uUxFWMYGFWkruFe6IvzT330ZJA5g','DOMAXzxrA4k3A8dsDKCu4EtLa_yOv1fPLOv_V_cKVHWaYxxdqsG_qfdQbfxYbh9KaMt0qxd2gp6JHTC_3-yN6w','0UOQxc6-r1Bvo2fVOS7XAN9HLcA3H0bYXJidBfkefOu2fqDLHKoeAFr7bjpMbhUTX82dLnu5jgO7tGKrGYP-8vg','UYRglHIZjzGEV3jLm7BvnzK_0amTGdB04G-1ElWNzumlKF38HBxhjshQ5IVtqULKMqoVeRM1rIQXVB0AuGf9ZQ'],
 5123:['PkkPFrEsoRTPit2B3HsCn_ks33NmIktcbrvRMS7trpH9eVIpsO8uM-CMGCoWfi6_Vz5eyVkN-ON-DdF5W_FIkw'],
 4612:['NsGIVgQJRwNlv16NuRlkgdSShO-qTcXodkN7OWoGVvFOtY2mLn9uCJWlcenTpfJ4mUIWAaKfLP-XvL4_IglP'],
 447:['ElPliHHxESa0F46EqzEiZdHBPoy2CdPGSXRQOx2l8sUlmxB_UtRLU4uVF8MQZ9MrKBF5nTxXD5k12icfn4ZH','Dy790B0cl9MqxdZNxa1sslCT8U-TYTVPPwu8e16vZaclooz9q6YEZHmKQEDHqdqsnVuIR8_jp0oWkbkMu_fXRz4','ZWwfYeySR5s22CqXX3Li9FJ7rYHAby0JiXYnfMRRsG9Knjq2ZFW_NOYJocPF18JaMc3SfADI7wYwt-1VuxoP','171lzBmRKWGejCJJMGHZrLWUfqig03Yg0Smzek4JSurIoxIAnCn0yKtMo9CzDi4xgL_fjIsHqdHzohQh6zEO38o'],
@@ -295,22 +300,29 @@ const M={
 445:['BPGiaWWoJ9p1jXIHBDvAPXwK7-Iw8H2xc9BmxNYVedeZE-BTK28NmuEZU8v1Z2EEKOBp7L06FqOVbBbpF22ZDQ','NIH8J2sKU-XcneAHpbVhWzGfel8biKaFKwDpWE_W1Bb4qjGOV3YOY25mSyKvYbK6uWKfEpxV64qILl4KE4fEKg','Vqp3vVvJEevjD2aQ589Gtc03GAKc_YGnUXD0AIE8Ky-s5Hf909BBmoDph64xM8U5WQLcj1ftFmVWE5n1si63gKo','-Eb1xlAomO6NHDx0vMa_lYoD2RXnU_zV02jIDj-PkbuenOr7-nVlupj2GbXwc9h9Fr3KtZc6E_PEL1EHdvwUtg'],
 261:['dGZii95-d7tXpDEn-OFW2tFt7v2AId-OQ_rvbzHornwO-UeTLKacxHxSfN4jBdEPqeHIHL7pvOoKBBDdQnLpwA'],
 448:['hoScuvszv34-qXZ0XPx9B2HsqAUhLzba5NaDyd2SNG4Box4uyW7vpA831LZsoSw9eHPZQ-_Db_Hgk_KFjNKXsw'],
-846:['1Z-ZSDKvBefTC8h7fsNLiSPvViRHGl01lJDTCw4q3Ovc0GLsQS8s0KoIRo0oDFzQVziPgJU4TlbE-K1iyH9DxQ']};
+846:['1Z-ZSDKvBefTC8h7fsNLiSPvViRHGl01lJDTCw4q3Ovc0GLsQS8s0KoIRo0oDFzQVziPgJU4TlbE-K1iyH9DxQ'],
+4935:['h0GYbkdRlcolYYRUJjlkkb1Yj5M4Q9saY2spd81yoMwXKBc1KLzH0XjmeKD4hB8wymZBv6TfOUmUV4gKWunjag'],
+8075:['AEecphaud0-Nm_I8mOnIy82JBnc6KGCFIrb6g87g4kJzMHeY_E3tcMdfap683AIXcyv-lDOM2HgLVDNyhw9ydfwnRq0sTJ2JcNQ'],
+5149:['CbaXsqKGvZCRYh7l5OawYaT9m2zIbauOmXus_6OMo5ezNR1jcipayZ-JbVhuxxmev6V8gP3er9okeRHBE8kY']};
+const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',810:'com.evolution.desk.the.cvc',4612:'com.pop.pattern.my.chh',5123:'com.speak.sea.the.let.scc',5258:'com.verse.wrinkle.jfc',446:'com.boredom.dispel.tasking.cf',261:'com.timeline.trace.mood.my.cx',448:'com.letters.in.lost.spy.word.cc',846:'com.colors.the.sort.quest.color.ccmbc',4935:'com.alerts.health.formula.vitamin.cbc',8075:'com.bingo.generation.the.fys',5149:'com.solver.riddles.math.sequence.ghf'};
 const COL=['var(--lime)','var(--orange)','var(--lilac)'];
 const icon=(id,n,i)=>`<span class="icon" style="background:${COL[i%3]}">${n.replace(/[^A-Za-z0-9]/g,'').slice(0,2)}<img src="${IMG+M[id][0]}=w128-h128" alt="" loading="lazy" onerror="this.remove()"></span>`;
 
-/* id, name, keyword, countries at #1, days in top 10, lifetime months */
+/* id, name, keyword, best place, countries at #1, days in top 10, lifetime months */
 const all=[
- [445,'1xBet App','1xbet',['KZ','RU','IN','UZ','ID','CO','EG'],11,6],
- [447,'Chicken Road Casino','chicken road',['IT','DE','FR','ES','IN'],20,5],
- [810,'1xBet: Real Betting','pocket option',['US','ID','DE','IT','PK'],35,5],
- [4612,'bet365 Sports Betting','bet365',['IT','BR'],20,0],
- [5123,'Quotex: Binary Options','quotex',['ID'],25,0],
- [5258,'Superbet: Real Money Betting','superbet',['BR'],13,0],
- [446,'Chicken Road Official Game','chicken road',['IT'],12,5],
- [261,'Superbet Official Bettings','superbet',['BR'],8,4],
- [448,'Chicken Road 2: Official Game','chicken road 2',['IT'],3,0],
- [846,'quotex','quotex',['ID'],3,4]];
+ [445,'1xBet App','1xbet',1,['KZ','RU','IN','UZ','ID','CO','EG'],11,6],
+ [447,'Chicken Road Casino','chicken road',1,['IT','DE','FR','ES','IN'],20,5],
+ [810,'1xBet: Real Betting','pocket option',1,['US','ID','DE','IT','PK'],35,5],
+ [4612,'bet365 Sports Betting','bet365',1,['IT','BR'],20,0],
+ [5123,'Quotex: Binary Options','quotex',1,['ID'],25,0],
+ [5258,'Superbet: Real Money Betting','superbet',1,['BR'],13,0],
+ [446,'Chicken Road Official Game','chicken road',1,['IT'],12,5],
+ [261,'Superbet Official Bettings','superbet',1,['BR'],8,4],
+ [4935,'Betano Sports Betting','betano',2,['AR','PE'],11,0],
+ [8075,'Tower Rush Casino','tower rush',2,['IT'],3,0],
+ [5149,'Ставки на спорт','ставки на спорт',3,['KZ','UZ'],7,0],
+ [448,'Chicken Road 2: Official Game','chicken road 2',1,['IT'],3,0],
+ [846,'quotex','quotex',1,['ID'],3,4]];
 const mo=m=>m?bi(m+(m<5?' месяца':' месяцев'),m+' months',m+(m<5?' місяці':' місяців')):'—';
 const nC=n=>bi(n===1?'в 1 стране':'в '+n+' странах',n===1?'in 1 country':'in '+n+' countries',n===1?'в 1 країні':'у '+n+' країнах');
 
@@ -321,15 +333,15 @@ const wins=[['chicken road','IT'],['1xbet','KZ'],['bet365','BR'],['superbet','BR
 const tick=wins.map(([k,c])=>`<span><b>#1</b>${k}<i>${c}</i></span>`).join('');
 document.getElementById('ticker').innerHTML=tick+tick;
 
-document.getElementById('feat').innerHTML=all.slice(0,3).map(([id,n,k,one,d,m],i)=>`
+document.getElementById('feat').innerHTML=all.slice(0,3).map(([id,n,k,bp,one,d,m],i)=>`
  <article class="app">
   <div class="top">${icon(id,n,i)}<div><b>${n}</b><small>«${k}»</small></div></div>
-  <div class="fan">${M[id].slice(1).map(u=>`<span><img src="${IMG+u}=h420" alt="" loading="lazy" onerror="this.remove()"></span>`).join('')}</div>
+  <div class="fan">${M[id].slice(1,4).map(u=>`<span><img src="${IMG+u}=h480" alt="" loading="lazy" onerror="this.remove()"></span>`).join('')}</div>
   <div class="pos"><span class="n">#1</span><span>${nC(one.length)}</span></div>
   <div class="geo">${one.map(g=>`<i>${g}</i>`).join('')}</div>
   <dl><div><dt>${bi('Дней в топ-10','Days in top 10')}</dt><dd>${d}</dd></div><div><dt>${bi('Срок жизни','Lifetime')}</dt><dd>${mo(m)}</dd></div></dl>
  </article>`).join('');
-document.getElementById('rows').innerHTML=all.map(([id,n,k,one,d,m],i)=>`<tr><td>${i+1}</td><td><div class="nm">${icon(id,n,i)}${n}</div></td><td><span class="kw"><b>#1</b><span>${k}</span></span></td><td>${one.length}</td><td>${d}</td><td>${mo(m)}</td></tr>`).join('');
+document.getElementById('rows').innerHTML=all.map(([id,n,k,bp,one,d,m],i)=>`<tr><td>${i+1}</td><td><div class="nm">${icon(id,n,i)}<div>${n}<small class="pkg">${PKG[id]}</small></div></div></td><td><span class="kw"><b>#${bp}</b><span>${k} · ${one.join(', ')}</span></span></td><td>${d}</td><td>${mo(m)}</td></tr>`).join('');
 
 const chips=[['Семантика','Keyword research'],['Брендовые ключи','Brand keywords'],['Метаданные','Metadata'],['Локализация под ГЕО','GEO localization'],['A/B-тесты страниц','Listing A/B tests'],['Модерация и реджекты','Review and appeals'],['Google Play Console','Google Play Console'],['ASOmobile','ASOmobile'],['Figma','Figma'],['Facebook, Google Ads','Facebook, Google Ads'],['Найм и менторство','Hiring and mentoring'],['Казахский, русский, английский B2','Kazakh, Russian, English B2']];
 document.getElementById('chips').innerHTML=chips.map(([r,e])=>`<span>${bi(r,e)}</span>`).join('');
