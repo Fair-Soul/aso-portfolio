@@ -97,20 +97,40 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .dash i{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 0 rgba(201,240,60,.7);animation:pulse 2s infinite}
 @keyframes pulse{70%{box-shadow:0 0 0 8px rgba(201,240,60,0)}100%{box-shadow:0 0 0 0 rgba(201,240,60,0)}}
 .qual{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.q{position:relative;overflow:hidden;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:24px 24px 96px;display:flex;flex-direction:column;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
-.qh{display:flex;justify-content:space-between;align-items:center;font:500 12px "Martian Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin-bottom:26px}
-.qh i{font-style:normal;opacity:.6}
-.q .big{font-size:clamp(44px,4.4vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1;color:light-dark(var(--ink),var(--lime));font-variant-numeric:tabular-nums}
-.q .unit{font-size:17px;font-weight:600;margin:8px 0 12px}
-.q p{color:var(--mute);font-size:15px;line-height:1.5}
-.spark{position:absolute;left:0;right:0;bottom:0;width:100%;height:80px;display:block}
-.spark .ln{fill:none;stroke:var(--orange);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .25s}
-.spark .ar{fill:url(#sg);opacity:0;transition:opacity 1s ease 1s}
-.q.go .ln{stroke-dashoffset:0}.q.go .ar{opacity:1}
-.q:hover{background:var(--lime);color:var(--deep);transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(10,11,13,.35)}
-.q:hover .big,.q:hover .qh{color:var(--deep)}
-.q:hover p{color:#3B4210}
-.q:hover .ln{stroke:var(--deep)}
+@media(min-width:601px){.q.w{grid-column:span 2}}
+.q{--ac:light-dark(var(--ink),var(--lime));--mu:var(--rule);position:relative;overflow:hidden;background:var(--card);border:1px solid var(--rule);border-radius:24px;padding:24px;display:flex;flex-direction:column;transition:transform .3s,box-shadow .3s}
+.q.lm{--ac:var(--deep);--mu:rgba(10,11,13,.14);background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.q.ink{--ac:var(--lime);--mu:#2A2D33;background:light-dark(var(--deep),#1B1E23);color:var(--bone);border-color:light-dark(transparent,rgba(201,240,60,.35))}
+.qh{display:flex;justify-content:space-between;align-items:center;font:500 12px "Martian Mono",monospace;letter-spacing:.06em;text-transform:uppercase;opacity:.6;margin-bottom:22px}
+.qh i{font-style:normal}
+.q .big{font-size:clamp(44px,4.4vw,60px);font-weight:700;letter-spacing:-.045em;line-height:1;color:var(--ac);font-variant-numeric:tabular-nums}
+.q.lm .big{font-size:clamp(56px,6vw,84px)}
+.q .unit{font-size:17px;font-weight:600;margin:8px 0 10px}
+.q p{opacity:.68;font-size:15px;line-height:1.5;max-width:46ch}
+.q:hover{transform:translateY(-4px);box-shadow:0 24px 40px -24px rgba(10,11,13,.35)}
+.viz{margin-top:auto;padding-top:22px}
+.viz .lb{font:500 11px "Martian Mono",monospace;opacity:.6;letter-spacing:.04em}
+.vb{display:flex;align-items:flex-end;gap:8px;height:110px}
+.vb i{flex:1;border-radius:6px 6px 2px 2px;background:var(--ac);height:calc(var(--h)*100%);transform:scaleY(.04);transform-origin:bottom;transition:transform .9s cubic-bezier(.3,.7,.2,1) calc(var(--i)*90ms)}
+.vb i:last-child{background:var(--orange)}
+.vr{display:flex;align-items:center;gap:16px}.vr svg{width:92px;height:92px;transform:rotate(-90deg)}
+.vr circle{fill:none;stroke-width:9}.vr .bg{stroke:var(--mu)}.vr .fg{stroke:var(--orange);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .2s}
+.vc{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}.vc i{aspect-ratio:1;border-radius:5px;background:var(--mu);transition:background .3s calc(var(--i)*60ms),transform .3s calc(var(--i)*60ms)}
+.go .vc i.f{background:var(--ac)}.go .vc i.o{background:var(--orange)}
+.vp{display:flex;flex-wrap:wrap;gap:7px}.vp i{width:26px;height:26px;border-radius:50%;border:2px solid var(--ac);opacity:0;transform:scale(.3);transition:opacity .3s calc(var(--i)*70ms),transform .4s cubic-bezier(.3,1.6,.5,1) calc(var(--i)*70ms)}
+.vp i.tl{background:var(--orange);border-color:var(--orange)}
+.vs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}.vs div{font:500 11px "Martian Mono",monospace;opacity:.35;transition:opacity .3s calc(var(--i)*220ms)}
+.vs div:before{content:"";display:block;height:8px;border-radius:4px;background:var(--ac);margin-bottom:8px;transform:scaleX(0);transform-origin:left;transition:transform .4s calc(var(--i)*220ms)}
+.go .vs div{opacity:1}.go .vs div:before{transform:none}
+.va div{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:center;margin-top:8px;font:600 12px "Martian Mono",monospace}
+.va span{height:22px;border-radius:6px;background:var(--mu);position:relative;overflow:hidden}
+.va span:after{content:"";position:absolute;inset:0;width:var(--w);background:var(--ac);border-radius:6px;transform:scaleX(0);transform-origin:left;transition:transform 1s cubic-bezier(.3,.7,.2,1) var(--dl)}
+.va div:last-child span:after{background:var(--orange)}
+.vh{display:flex;flex-wrap:wrap;gap:10px}.vh b{font-weight:600;font-size:14px;border:1.5px solid var(--ac);border-radius:99px;padding:10px 16px;opacity:0;transform:translateY(12px);transition:.5s cubic-bezier(.3,1.4,.5,1) calc(var(--i)*150ms)}
+.vh b:first-child{background:var(--ac);color:light-dark(var(--bone),var(--deep))}
+.vl svg{width:100%;height:90px;display:block}.vl .ln{fill:none;stroke:var(--orange);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,.7,.2,1) .2s}
+.vl .ar{fill:url(#sg);opacity:0;transition:opacity 1s 1s}
+.go .vb i,.go .vp i,.go .vh b,.go .va span:after{transform:none;opacity:1}.go .vr .fg{stroke-dashoffset:2}.go .vl .ln{stroke-dashoffset:0}.go .vl .ar{opacity:1}
 /* examples */
 .icon{width:56px;height:56px;border-radius:14px;flex:none;position:relative;overflow:hidden;display:grid;place-items:center;font-weight:800;color:var(--deep);font-size:18px}
 .icon img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
@@ -149,15 +169,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .dark .sub{color:#9DA2AA}
 .tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:start}
 .tag{display:inline-block;font:500 13px "Martian Mono",monospace;color:var(--lime);border:1px solid #2A2D33;border-radius:99px;padding:5px 12px;margin-bottom:22px}
-.why{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-.why div{border-top:1px solid #2A2D33;padding-top:14px}
-.why b{display:block;font-size:clamp(30px,3.4vw,42px);letter-spacing:-.04em;line-height:1;color:var(--lime)}
-.why span{font-size:15px;color:#9DA2AA}
-.feats{list-style:none;padding:0;margin:0;display:grid;gap:10px}
-.feats li{background:#14161A;border-radius:18px;padding:18px 20px;display:grid;grid-template-columns:28px minmax(0,1fr);gap:14px}
-.feats svg{width:24px;height:24px;color:var(--lime);margin-top:2px}
-.feats b{display:block;font-weight:600}
-.feats span{font-size:15px;color:#9DA2AA}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:36px}
+.why div{border-top:1px solid #2A2D33;padding-top:14px;font-size:14px;color:#9DA2AA}
+.why b{display:block;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.04em;line-height:1;color:var(--lime);margin-bottom:6px}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px}.pills>span{font:500 13px "Martian Mono",monospace;border:1px solid #2A2D33;border-radius:99px;padding:7px 12px;color:#C9CCD2}
+.chk{background:#14161A;border:1px solid #2A2D33;border-radius:24px;overflow:hidden;box-shadow:0 40px 80px -40px rgba(201,240,60,.18)}
+.chk-top{display:flex;align-items:center;gap:6px;padding:14px 18px;border-bottom:1px solid #2A2D33;font:500 12px "Martian Mono",monospace;color:#9DA2AA}
+.chk-top i{width:10px;height:10px;border-radius:50%;background:#2A2D33}.chk-top i:first-child{background:var(--orange)}.chk-top span{margin-left:8px}
+.chk-body{padding:20px}.chk .lb{font:500 12px "Martian Mono",monospace;color:#7D828A;margin-bottom:10px}
+.kws{display:flex;flex-wrap:wrap;gap:8px}.kws button{font:500 13px "Martian Mono",monospace;background:transparent;color:var(--bone);border:1px solid #2A2D33;border-radius:10px;padding:8px 11px;cursor:pointer;transition:.2s}
+.kws button:hover{border-color:var(--lime)}.kws button.on{background:var(--lime);color:var(--deep);border-color:var(--lime)}
+.chk .run{background:var(--lime);color:var(--deep);margin-top:16px;width:100%;justify-content:center;border:0;cursor:pointer;font:inherit;font-weight:600}
+.log{font:500 12px "Martian Mono",monospace;color:var(--lime);min-height:18px;margin:16px 0 10px}
+.serp{display:grid;gap:6px;min-height:318px}
+.sr{display:grid;grid-template-columns:28px 36px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 10px;border-radius:12px;background:#1B1E23;opacity:0;transform:translateY(8px);animation:srin .35s forwards;animation-delay:calc(var(--i)*70ms)}
+.sr .n{font:600 13px "Martian Mono",monospace;color:#7D828A}.sr .ic{width:36px;height:36px;border-radius:9px;background:#2A2D33}
+.sr .sk{height:9px;border-radius:5px;background:#2A2D33;width:var(--w)}.sr .sk+.sk{width:calc(var(--w)*.55);margin-top:6px;opacity:.6}
+.sr.us{background:var(--lime);color:var(--deep);box-shadow:0 0 0 0 rgba(201,240,60,.6);animation:srin .35s forwards,glow 1.6s .8s 2}
+.sr.us .n{color:var(--deep)}.sr.us .icon{width:36px;height:36px;border-radius:9px;font-size:12px}.sr.us b{font-size:15px}.sr.us small{display:block;font:500 11px "Martian Mono",monospace;opacity:.7}
+.sr .tg{font:600 11px "Martian Mono",monospace;background:var(--deep);color:var(--lime);border-radius:6px;padding:4px 7px;white-space:nowrap}
+@keyframes srin{to{opacity:1;transform:none}}@keyframes glow{60%{box-shadow:0 0 0 10px rgba(201,240,60,0)}}
+.log .cur{animation:blink 1s steps(2) infinite}@keyframes blink{50%{opacity:0}}
+.sum{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}.sum div{background:#1B1E23;border-radius:12px;padding:10px 12px;font:500 11px "Martian Mono",monospace;color:#7D828A}.sum b{display:block;font-family:Archivo,sans-serif;font-weight:700;font-size:20px;color:var(--bone);margin-top:2px}
 .built{margin-top:28px;font-size:15px;color:#9DA2AA}
 
 .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:clamp(48px,6vw,80px);padding-bottom:12px;scrollbar-width:thin;scrollbar-color:#2A2D33 transparent}
@@ -198,9 +231,9 @@ html.rv .g.r.in{transform:none}
 @media(max-width:1000px){.qual{grid-template-columns:repeat(2,minmax(0,1fr))}.feat{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.feat .app:nth-child(3){display:none}}
 @media(max-width:900px){.hero,.tool,.two{grid-template-columns:minmax(0,1fr)}.phone{width:min(84%,300px);margin-top:20px}}
 @media(max-width:760px){.links{display:none}}
-@media(max-width:480px){nav .cv{display:none!important}}
-@media(max-width:600px){.qual{grid-template-columns:minmax(0,1fr)}.q{min-height:0}.feat{grid-template-columns:minmax(0,1fr)}.feat .app:nth-child(3){display:flex}.why{grid-template-columns:minmax(0,1fr)}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.spark .ln{transition:none;stroke-dashoffset:0}.spark .ar{opacity:1;transition:none}.bar i{transition:none;transform:none}.track,.res.us,.pl{animation:none}.btn,.app,.fan span{transition:none}}
+@media(max-width:480px){nav .cv{display:none!important}nav .wrap{flex-wrap:nowrap;gap:12px}nav .me>span:not(.ico){display:none}.vs{grid-template-columns:repeat(3,1fr);row-gap:14px}}
+@media(max-width:600px){.qual{grid-template-columns:minmax(0,1fr)}.feat{grid-template-columns:minmax(0,1fr)}.feat .app:nth-child(3){display:flex}.jobs li{grid-template-columns:minmax(0,1fr);gap:4px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viz *,.viz *:before,.viz *:after{transition:none!important}.bar i{transition:none;transform:none}.track,.res.us,.pl{animation:none}.btn,.app,.fan span{transition:none}}
 </style>
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("rv")}catch(e){}</script>
 </head>
@@ -235,7 +268,7 @@ html.rv .g.r.in{transform:none}
 
 <section class="band" id="strengths"><div class="wrap">
   <div class="head"><h2><span class="ru">Что я даю команде</span><span class="en">What I bring to a team</span><span class="uk">Що я даю команді</span></h2><p class="sub"><span class="dash"><i></i>Google Play · ASO · KPI</span><span class="ru">Год продвижения в Google Play и четыре года руководства командами.</span><span class="en">A year of Google Play promotion and four years of leading teams.</span><span class="uk">Рік просування в Google Play і чотири роки керування командами.</span></p></div>
-  <div class="qual"><div class="q" data-s="20,24,40,55,90,140,210,300"><div class="qh"><span><span class="ru">Масштаб</span><span class="en">Scale</span><span class="uk">Масштаб</span></span><i>01</i></div><span class="big">300+</span><span class="unit"><span class="ru">релизов в месяц</span><span class="en">releases a month</span><span class="uk">релізів на місяць</span></span><p><span class="ru">Запустил Google Play в компании с нуля. Было 20 релизов в месяц, через 8 месяцев стало больше 300.</span><span class="en">Launched Google Play at the company from zero. From 20 releases a month to 300+ in 8 months.</span><span class="uk">Запустив Google Play у компанії з нуля. Було 20 релізів на місяць, за 8 місяців стало понад 300.</span></p></div><div class="q" data-s="70,72,78,80,86,90,95,98"><div class="qh"><span><span class="ru">Модерация</span><span class="en">Review</span><span class="uk">Модерація</span></span><i>02</i></div><span class="big">98%</span><span class="unit"><span class="ru">проходят первое ревью</span><span class="en">pass first review</span><span class="uk">проходять перше рев’ю</span></span><p><span class="ru">Было 70% одобрений с первого раза. За 9 месяцев довёл до 98%.</span><span class="en">First-time approvals were at 70%. I got them to 98% in 9 months.</span><span class="uk">Було 70% схвалень з першого разу. За 9 місяців довів до 98%.</span></p></div><div class="q" data-s="10,30,48,62,74,86,95,98"><div class="qh"><span><span class="ru">Брендовые ключи</span><span class="en">Brand keywords</span><span class="uk">Брендові ключі</span></span><i>03</i></div><span class="big">10–14</span><span class="unit"><span class="ru">дней в топе в среднем</span><span class="en">days on top on average</span><span class="uk">днів у топі в середньому</span></span><p><span class="ru">Бразилия, Италия, Испания, Германия и другие ГЕО.</span><span class="en">Brazil, Italy, Spain, Germany and other markets.</span><span class="uk">Бразилія, Італія, Іспанія, Німеччина та інші ГЕО.</span></p></div><div class="q" data-s="2,3,3,5,7,8,10,12"><div class="qh"><span><span class="ru">Лидерство</span><span class="en">Leadership</span><span class="uk">Лідерство</span></span><i>04</i></div><span class="big">12</span><span class="unit"><span class="ru">человек в отделе</span><span class="en">people in my department</span><span class="uk">людей у відділі</span></span><p><span class="ru">Собрал отдел с 4 тимлидами. KPI, ревью раз в полгода, вырастил тимлида.</span><span class="en">Built a department with 4 team leads. KPIs, reviews every six months, grew a team lead.</span><span class="uk">Зібрав відділ із 4 тімлідами. KPI, рев’ю раз на пів року, виростив тімліда.</span></p></div><div class="q" data-s="1,2,2,3,4,4,5,6"><div class="qh"><span><span class="ru">Полный цикл</span><span class="en">Full cycle</span><span class="uk">Повний цикл</span></span><i>05</i></div><span class="big">6</span><span class="unit"><span class="ru">этапов веду сам</span><span class="en">stages I run myself</span><span class="uk">етапів веду сам</span></span><p><span class="ru">Залив, модерация, ключи и метаданные, локализация, графика и продвижение.</span><span class="en">Upload, review, keywords and metadata, localization, graphics and promotion.</span><span class="uk">Залив, модерація, ключі й метадані, локалізація, графіка та просування.</span></p></div><div class="q" data-s="20,22,21,26,30,29,38,46"><div class="qh"><span><span class="ru">Графика</span><span class="en">Graphics</span><span class="uk">Графіка</span></span><i>06</i></div><span class="big">+55%</span><span class="unit"><span class="ru">к конверсии в установку</span><span class="en">to install conversion</span><span class="uk">до конверсії у встановлення</span></span><p><span class="ru">После A/B-тестов иконок и скриншотов, у новых пользователей.</span><span class="en">After icon and screenshot A/B tests, among new visitors.</span><span class="uk">Після A/B-тестів іконок і скриншотів, у нових користувачів.</span></p></div><div class="q" data-s="10,18,15,26,34,30,44,52"><div class="qh"><span><span class="ru">Трафик</span><span class="en">Traffic</span><span class="uk">Трафік</span></span><i>07</i></div><span class="big">3</span><span class="unit"><span class="ru">канала трафика</span><span class="en">traffic channels</span><span class="uk">канали трафіку</span></span><p><span class="ru">Консультирую команды по Facebook, Google Ads и in-app.</span><span class="en">I advise teams on Facebook, Google Ads and in-app.</span><span class="uk">Консультую команди з Facebook, Google Ads та in-app.</span></p></div><div class="q" data-s="1,3,6,10,15,21,26,30"><div class="qh"><span><span class="ru">Инициатива</span><span class="en">Initiative</span><span class="uk">Ініціатива</span></span><i>08</i></div><span class="big">30</span><span class="unit"><span class="ru">пользователей каждый день</span><span class="en">daily users</span><span class="uk">користувачів щодня</span></span><p><span class="ru">Сам придумал и собрал AezakmiSO, сервис ASO-аналитики для команды.</span><span class="en">Came up with and built AezakmiSO, an ASO analytics tool for the team.</span><span class="uk">Сам придумав і зібрав AezakmiSO, сервіс ASO-аналітики для команди.</span></p></div></div>
+  <div class="qual"><div class="q w lm" data-v="bars"><div class="qh"><span><span class="ru">Масштаб</span><span class="en">Scale</span><span class="uk">Масштаб</span></span><i>01</i></div><span class="big">300+</span><span class="unit"><span class="ru">релизов в месяц</span><span class="en">releases a month</span><span class="uk">релізів на місяць</span></span><p><span class="ru">Запустил Google Play в компании с нуля. Было 20 релизов в месяц, через 8 месяцев стало больше 300.</span><span class="en">Launched Google Play at the company from zero. From 20 releases a month to 300+ in 8 months.</span><span class="uk">Запустив Google Play у компанії з нуля. Було 20 релізів на місяць, за 8 місяців стало понад 300.</span></p><div class="viz"></div></div><div class="q " data-v="ring"><div class="qh"><span><span class="ru">Модерация</span><span class="en">Review</span><span class="uk">Модерація</span></span><i>02</i></div><span class="big">98%</span><span class="unit"><span class="ru">проходят первое ревью</span><span class="en">pass first review</span><span class="uk">проходять перше рев’ю</span></span><p><span class="ru">Было 70%. Довёл до 98% за 9 месяцев.</span><span class="en">Was 70%. Got it to 98% in 9 months.</span><span class="uk">Було 70%. Довів до 98% за 9 місяців.</span></p><div class="viz"></div></div><div class="q " data-v="cal"><div class="qh"><span><span class="ru">Брендовые ключи</span><span class="en">Brand keywords</span><span class="uk">Брендові ключі</span></span><i>03</i></div><span class="big">10–14</span><span class="unit"><span class="ru">дней в топе в среднем</span><span class="en">days on top on average</span><span class="uk">днів у топі в середньому</span></span><p><span class="ru">Бразилия, Италия, Испания, Германия и другие ГЕО.</span><span class="en">Brazil, Italy, Spain, Germany and other markets.</span><span class="uk">Бразилія, Італія, Іспанія, Німеччина та інші ГЕО.</span></p><div class="viz"></div></div><div class="q " data-v="people"><div class="qh"><span><span class="ru">Лидерство</span><span class="en">Leadership</span><span class="uk">Лідерство</span></span><i>04</i></div><span class="big">12</span><span class="unit"><span class="ru">человек в отделе</span><span class="en">people in my department</span><span class="uk">людей у відділі</span></span><p><span class="ru">Собрал отдел с 4 тимлидами. KPI, ревью раз в полгода, вырастил тимлида.</span><span class="en">Built a department with 4 team leads. KPIs, reviews every six months, grew a team lead.</span><span class="uk">Зібрав відділ із 4 тімлідами. KPI, рев’ю раз на пів року, виростив тімліда.</span></p><div class="viz"></div></div><div class="q w ink" data-v="steps"><div class="qh"><span><span class="ru">Полный цикл</span><span class="en">Full cycle</span><span class="uk">Повний цикл</span></span><i>05</i></div><span class="big">6</span><span class="unit"><span class="ru">этапов веду сам</span><span class="en">stages I run myself</span><span class="uk">етапів веду сам</span></span><p><span class="ru">От залива до продвижения, без передачи задач между людьми.</span><span class="en">From upload to promotion, with no hand-offs.</span><span class="uk">Від заливу до просування, без передачі задач між людьми.</span></p><div class="viz"></div></div><div class="q " data-v="ab"><div class="qh"><span><span class="ru">Графика</span><span class="en">Graphics</span><span class="uk">Графіка</span></span><i>06</i></div><span class="big">+55%</span><span class="unit"><span class="ru">к конверсии в установку</span><span class="en">to install conversion</span><span class="uk">до конверсії у встановлення</span></span><p><span class="ru">После A/B-тестов иконок и скриншотов.</span><span class="en">After icon and screenshot A/B tests.</span><span class="uk">Після A/B-тестів іконок і скриншотів.</span></p><div class="viz"></div></div><div class="q w" data-v="chan"><div class="qh"><span><span class="ru">Трафик</span><span class="en">Traffic</span><span class="uk">Трафік</span></span><i>07</i></div><span class="big">3</span><span class="unit"><span class="ru">канала трафика</span><span class="en">traffic channels</span><span class="uk">канали трафіку</span></span><p><span class="ru">Консультирую команды по закупке трафика.</span><span class="en">I advise teams on buying traffic.</span><span class="uk">Консультую команди із закупівлі трафіку.</span></p><div class="viz"></div></div><div class="q w" data-v="line"><div class="qh"><span><span class="ru">Инициатива</span><span class="en">Initiative</span><span class="uk">Ініціатива</span></span><i>08</i></div><span class="big">30</span><span class="unit"><span class="ru">пользователей каждый день</span><span class="en">daily users</span><span class="uk">користувачів щодня</span></span><p><span class="ru">Сам придумал и собрал AezakmiSO, сервис ASO-аналитики для команды.</span><span class="en">Came up with and built AezakmiSO, an ASO analytics tool for the team.</span><span class="uk">Сам придумав і зібрав AezakmiSO, сервіс ASO-аналітики для команди.</span></p><div class="viz"></div></div></div>
 </div></section>
 
 <section class="band" id="work" style="padding-top:0"><div class="wrap">
@@ -249,26 +282,27 @@ html.rv .g.r.in{transform:none}
   <div>
     <span class="tag"><span class="ru">Мой проект</span><span class="en">My project</span><span class="uk">Мій проєкт</span></span>
     <h2>AezakmiSO</h2>
-    <p class="sub"><span class="ru">Каждый день команда вручную искала свои приложения в сторе по каждому ключу и стране и тратила на это до часа. Платные ASO-сервисы стоили денег и плохо показывали наши рынки. Меня никто не просил, но я спроектировал сервис и собрал его сам с помощью AI-ассистентов.</span><span class="en">Every day the team searched the store by hand for each keyword and country, up to an hour a day. Paid ASO tools cost money and covered our markets poorly. Nobody asked me to, but I designed a tool and built it myself with AI coding assistants.</span><span class="uk">Щодня команда вручну шукала свої застосунки в сторі за кожним ключем і країною й витрачала на це до години. Платні ASO-сервіси коштували грошей і погано показували наші ринки. Мене ніхто не просив, але я спроєктував сервіс і зібрав його сам за допомогою AI-асистентів.</span></p>
+    <p class="sub"><span class="ru">Сервис, который за секунды показывает, где наши приложения в Google Play. Придумал и собрал его сам.</span><span class="en">A tool that shows in seconds where our apps rank on Google Play. I came up with it and built it myself.</span><span class="uk">Сервіс, який за секунди показує, де наші застосунки в Google Play. Придумав і зібрав його сам.</span></p>
     <div class="why">
-      <div><b>30</b><span class="ru">дизайнеров, релизеров и продактов пользуются каждый день</span><span class="en">designers, releasers and PMs use it daily</span><span class="uk">дизайнерів, релізерів і продактів користуються щодня</span></div>
-      <div><b>30–60 мин</b><span class="ru">в день освобождает каждому</span><span class="en">freed up per person a day</span><span class="uk">на день звільняє кожному</span></div>
-      <div><b>In-house</b><span class="ru">вместо платных ASO-сервисов в ежедневных проверках</span><span class="en">instead of paid ASO tools for daily checks</span><span class="uk">замість платних ASO-сервісів у щоденних перевірках</span></div>
-      <div><b>12</b><span class="ru">экранов, от дизайна до сервера</span><span class="en">screens, from design to server</span><span class="uk">екранів, від дизайну до сервера</span></div>
+      <div><b>30</b><span class="ru">человек каждый день</span><span class="en">people every day</span><span class="uk">людей щодня</span></div>
+      <div><b>30–60</b><span class="ru">минут в день экономит каждому</span><span class="en">minutes saved per person a day</span><span class="uk">хвилин на день економить кожному</span></div>
+      <div><b>12</b><span class="ru">экранов</span><span class="en">screens</span><span class="uk">екранів</span></div>
     </div>
+    <div class="pills"><span><span class="ru">Позиции</span><span class="en">Positions</span><span class="uk">Позиції</span></span><span><span class="ru">История ключа</span><span class="en">Keyword history</span><span class="uk">Історія ключа</span></span><span><span class="ru">Оценка 0–100</span><span class="en">Score 0–100</span><span class="uk">Оцінка 0–100</span></span><span><span class="ru">Срок жизни</span><span class="en">Lifetime</span><span class="uk">Термін життя</span></span><span><span class="ru">Риск удаления</span><span class="en">Removal risk</span><span class="uk">Ризик видалення</span></span><span><span class="ru">Конкуренты</span><span class="en">Competitors</span><span class="uk">Конкуренти</span></span><span><span class="ru">Радар трендов</span><span class="en">Trend radar</span><span class="uk">Радар трендів</span></span><span><span class="ru">Trello</span><span class="en">Trello</span><span class="uk">Trello</span></span></div>
   </div>
-  <div>
-    <ul class="feats">
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><div><b><span class="ru">Позиции по ключам</span><span class="en">Keyword positions</span><span class="uk">Позиції за ключами</span></b><span class="ru">Проверки по расписанию в каждой стране, наши приложения первыми.</span><span class="en">Scheduled checks in every country, our apps first.</span><span class="uk">Перевірки за розкладом у кожній країні, наші застосунки першими.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19h16M7 15l3-4 3 2 4-6"/></svg><div><b><span class="ru">История и оценка ключа</span><span class="en">History and keyword score</span><span class="uk">Історія та оцінка ключа</span></b><span class="ru">Кто держит выдачу за месяц и насколько ключ стоит усилий, по шкале 0–100.</span><span class="en">Who holds the results over a month, and how worth it a keyword is, 0–100.</span><span class="uk">Хто тримає видачу за місяць і наскільки ключ вартий зусиль, за шкалою 0–100.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 8v5l3 2"/><circle cx="12" cy="12" r="9"/></svg><div><b><span class="ru">Срок жизни и риск удаления</span><span class="en">Lifetime and removal risk</span><span class="uk">Термін життя та ризик видалення</span></b><span class="ru">Сколько живут приложения в нише, плюс модели, которые прогнозируют позицию и риск удаления.</span><span class="en">How long apps survive in a niche, plus models that forecast position and removal risk.</span><span class="uk">Скільки живуть застосунки в ніші, плюс моделі, що прогнозують позицію та ризик видалення.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h10M4 18h6"/></svg><div><b><span class="ru">Обновления и конкуренты</span><span class="en">Updates and competitors</span><span class="uk">Оновлення та конкуренти</span></b><span class="ru">Каждая смена текста, графики и билда на одной ленте. Стор не хранит историю, а сервис хранит.</span><span class="en">Every text, graphics and build change on one timeline. The store keeps no history; the tool does.</span><span class="uk">Кожна зміна тексту, графіки та білда на одній стрічці. Стор не зберігає історію, а сервіс зберігає.</span></div></li>
-      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></svg><div><b><span class="ru">Радар трендов и Trello</span><span class="en">Trend radar and Trello</span><span class="uk">Радар трендів і Trello</span></b><span class="ru">Новые фразы в нише по подсказкам и чартам, а приложения с доски Trello подтягиваются сами.</span><span class="en">New niche phrases from suggestions and charts; apps from the Trello board sync themselves.</span><span class="uk">Нові фрази в ніші з підказок і чартів, а застосунки з дошки Trello підтягуються самі.</span></div></li>
-    </ul>
+  <div class="chk" id="chk">
+    <div class="chk-top"><i></i><i></i><i></i><span>AezakmiSO · <span class="ru">проверка позиций</span><span class="en">position check</span><span class="uk">перевірка позицій</span></span></div>
+    <div class="chk-body">
+      <div class="lb"><span class="ru">Выберите ключ и страну</span><span class="en">Pick a keyword and country</span><span class="uk">Оберіть ключ і країну</span></div>
+      <div class="kws" id="kws"></div>
+      <button class="btn run" id="run"><span class="ru">Проверить</span><span class="en">Check</span><span class="uk">Перевірити</span> →</button>
+      <div class="log" id="log"></div>
+      <div class="serp" id="serp"></div>
+    </div>
   </div>
 </div>
   <div class="wrap gal" id="gal"><figure class="g wide"><img src="img/aso-myapps-real.webp" alt="" loading="lazy"><figcaption><span class="ru">Мои приложения, реальные данные</span><span class="en">My apps, real data</span><span class="uk">Мої застосунки, реальні дані</span></figcaption></figure><figure class="g"><img src="img/s-overview.webp" alt="" loading="lazy"><figcaption><span class="ru">Сводка</span><span class="en">Overview</span><span class="uk">Зведення</span></figcaption></figure><figure class="g"><img src="img/s-positions.webp" alt="" loading="lazy"><figcaption><span class="ru">Позиции и выдача</span><span class="en">Positions and search results</span><span class="uk">Позиції та видача</span></figcaption></figure><figure class="g"><img src="img/s-card.webp" alt="" loading="lazy"><figcaption><span class="ru">Карточка приложения</span><span class="en">App card</span><span class="uk">Картка застосунку</span></figcaption></figure><figure class="g"><img src="img/s-niche.webp" alt="" loading="lazy"><figcaption><span class="ru">Ниша и сроки жизни</span><span class="en">Niche and lifetimes</span><span class="uk">Ніша та терміни життя</span></figcaption></figure><figure class="g"><img src="img/s-models.webp" alt="" loading="lazy"><figcaption><span class="ru">Прогнозы и модели</span><span class="en">Forecasts and models</span><span class="uk">Прогнози та моделі</span></figcaption></figure></div>
-  <p class="wrap galnote"><span class="ru">Первый скриншот с реальными данными, остальные экраны показаны на демо-данных.</span><span class="en">The first screenshot shows real data; the other screens use demo data.</span><span class="uk">Перший скриншот із реальними даними, решта екранів на демо-даних.</span></p>
+  <p class="wrap galnote"><span class="ru">Демо проверки показывает реальные лучшие места наших приложений, чужие приложения скрыты. </span><span class="en">The check demo shows our apps’ real best places; other apps are hidden. </span><span class="uk">Демо перевірки показує реальні найкращі місця наших застосунків, чужі застосунки приховано. </span><span class="ru">Первый скриншот с реальными данными, остальные экраны показаны на демо-данных.</span><span class="en">The first screenshot shows real data; the other screens use demo data.</span><span class="uk">Перший скриншот із реальними даними, решта екранів на демо-даних.</span></p>
 </section>
 
 <section class="band" id="experience"><div class="wrap two">
@@ -343,10 +377,10 @@ const all=[
  [446,'Chicken Road Official Game','chicken road',1,['IT'],12,5],
  [261,'Superbet Official Bettings','superbet',1,['BR'],8,4],
  [4935,'Betano Sports Betting','betano',2,['AR','PE'],11,0],
- [8075,'Tower Rush Casino','tower rush',2,['IT'],3,0],
+ [8075,'Tower Rush Casino','tower rush',2,['IT'],8,0],
  [5149,'Ставки на спорт','ставки на спорт',3,['KZ','UZ'],7,0],
- [448,'Chicken Road 2: Official Game','chicken road 2',1,['IT'],3,0],
- [846,'quotex','quotex',1,['ID'],3,4]];
+ [448,'Chicken Road 2: Official Game','chicken road 2',1,['IT'],7,0],
+ [846,'quotex','quotex',1,['IT','BR'],8,2]];
 const mo=m=>m?bi(m+(m<5?' месяца':' месяцев'),m+' months',m+(m<5?' місяці':' місяців')):'—';
 const nC=n=>bi(n===1?'в 1 стране':'в '+n+' странах',n===1?'in 1 country':'in '+n+' countries',n===1?'в 1 країні':'у '+n+' країнах');
 
@@ -392,16 +426,41 @@ else document.querySelectorAll('.r').forEach(el=>el.classList.add('in'));
 setTimeout(()=>document.querySelectorAll('.r:not(.in)').forEach(el=>{const b=el.getBoundingClientRect();if(b.top<innerHeight)el.classList.add('in')}),1500);
 
 
-/* strengths: sparklines + count-up when a card scrolls in */
-{const W=300,H=80;document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A2C" stop-opacity=".28"/><stop offset="1" stop-color="#FF5A2C" stop-opacity="0"/></linearGradient></defs></svg>');
-const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.querySelectorAll('.q[data-s]').forEach(q=>{const v=q.dataset.s.split(',').map(Number),mn=Math.min(...v),mx=Math.max(...v);
- const pts=v.map((y,i)=>[i*W/(v.length-1),H-6-(y-mn)/(mx-mn||1)*(H-20)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');const [lx,ly]=pts[pts.length-1];
- q.insertAdjacentHTML('beforeend',`<svg class="spark" viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="ar" d="${d} L${W} ${H} L0 ${H}Z"/><path class="ln" pathLength="1" d="${d}"/></svg>`);
+/* strengths: a different mini-visual per card + count-up on scroll */
+{document.body.insertAdjacentHTML('beforeend','<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="sg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF5A2C" stop-opacity=".3"/><stop offset="1" stop-color="#FF5A2C" stop-opacity="0"/></linearGradient></defs></svg>');
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches,rng=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const V={
+ bars:()=>`<div class="vb">${rng(8,i=>`<i style="--h:${[20,28,45,70,110,160,230,300][i]/300};--i:${i}"></i>`)}</div><div class="lb" style="display:flex;justify-content:space-between;margin-top:8px"><span>${bi('месяц 1','month 1','місяць 1')} · 20</span><span>${bi('месяц 8','month 8','місяць 8')} · 300+</span></div>`,
+ ring:()=>`<div class="vr"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40" pathLength="100"/><circle class="fg" cx="50" cy="50" r="40" pathLength="100"/></svg><div class="lb">${bi('было','was','було')} 70%<br>${bi('стало','now','стало')} 98%</div></div>`,
+ cal:()=>`<div class="vc">${rng(14,i=>`<i class="${i<10?'f':'o'}" style="--i:${i}"></i>`)}</div><div class="lb" style="margin-top:8px">${bi('2 недели в топе','2 weeks on top','2 тижні в топі')}</div>`,
+ people:()=>`<div class="vp">${rng(12,i=>`<i class="${i<4?'tl':''}" style="--i:${i}"></i>`)}</div><div class="lb" style="margin-top:10px">● ${bi('4 тимлида','4 team leads','4 тімліди')}</div>`,
+ steps:()=>`<div class="vs">${[['Залив','Upload','Залив'],['Ревью','Review','Рев’ю'],['Ключи','Keywords','Ключі'],['Локализация','Locale','Локалізація'],['Графика','Graphics','Графіка'],['Продвижение','Promo','Просування']].map((t,i)=>`<div style="--i:${i}">${bi(...t)}</div>`).join('')}</div>`,
+ ab:()=>`<div class="va"><div><b>A</b><span style="--w:64.5%;--dl:.2s"></span></div><div><b>B</b><span style="--w:100%;--dl:.5s"></span></div></div><div class="lb" style="margin-top:8px">B = A + 55%</div>`,
+ chan:()=>`<div class="vh">${['Facebook','Google Ads','In-app'].map((t,i)=>`<b style="--i:${i}">${t}</b>`).join('')}</div>`,
+ line:()=>{const v=[1,2,4,6,9,13,18,22,26,30],W=600,H=90,pts=v.map((y,i)=>[i*W/(v.length-1),H-4-(y-1)/29*(H-12)]),d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(0)+' '+p[1].toFixed(0)).join(' ');
+  return `<div class="vl"><svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none"><path class="ar" d="${d} L${W} ${H} L0 ${H}Z"/><path class="ln" pathLength="1" d="${d}"/></svg></div>`}};
+document.querySelectorAll('.q[data-v]').forEach(q=>{q.querySelector('.viz').innerHTML=V[q.dataset.v]();
  const b=q.querySelector('.big'),t=b.textContent;
  const run=()=>{q.classList.add('go');if(red)return;const t0=performance.now(),dur=1400;const step=n=>{const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);b.textContent=t.replace(/\d+/g,m=>Math.round(+m*e));if(k<1)requestAnimationFrame(step);else b.textContent=t};requestAnimationFrame(step)};
  if(!('IntersectionObserver' in window)){run();return}
- const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(run,200)}},{threshold:.35});o.observe(q)});}
+ const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();setTimeout(run,200)}},{threshold:.3});o.observe(q)});}
+
+
+/* AezakmiSO: interactive position check on real best places */
+{const K=[[447,'chicken road','IT'],[5258,'superbet','BR'],[4612,'bet365','IT'],[846,'quotex','BR'],[445,'1xbet','KZ'],[4935,'betano','AR'],[8075,'tower rush','IT']];
+const kws=document.getElementById('kws'),serp=document.getElementById('serp'),log=document.getElementById('log'),btn=document.getElementById('run');let cur=0,tok=0;
+kws.innerHTML=K.map(([id,k,c],i)=>`<button data-i="${i}" class="${i?'':'on'}">${k} · ${c}</button>`).join('');
+kws.onclick=e=>{const b=e.target.closest('button');if(!b)return;cur=+b.dataset.i;kws.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));go()};
+const say=t=>log.innerHTML=t;
+function go(){const my=++tok;const [id,k,c]=K[cur],row=all.find(r=>r[0]===id),bp=row[3],d=row[5],ix=all.indexOf(row),name=row[1];
+ serp.innerHTML='';const st=[bi('Открываю Google Play','Opening Google Play','Відкриваю Google Play')+` · ${c}`,bi('Ищу','Searching','Шукаю')+` «${k}»`,bi('Сравниваю 50 позиций','Comparing 50 positions','Порівнюю 50 позицій')];
+ let n=0;const tick=()=>{if(my!==tok)return;if(n<st.length){say('› '+st[n++]+'<span class="cur">…</span>');setTimeout(tick,red?0:420)}else{
+  const rows=[];for(let p=1;p<=5;p++){rows.push(p===bp?`<div class="sr us" style="--i:${p}"><span class="n">#${p}</span>${icon(id,name,ix)}<div><b>${name}</b><small>${PKG[id]||''}</small></div><span class="tg">${bi('наше','ours','наше')}</span></div>`:`<div class="sr" style="--i:${p}"><span class="n">#${p}</span><span class="ic"></span><div><div class="sk" style="--w:${[70,55,80,62,48][p-1]}%"></div><div class="sk" style="--w:${[70,55,80,62,48][p-1]}%"></div></div><span></span></div>`)}
+  serp.innerHTML=rows.join('')+`<div class="sum"><div>${bi('Место','Rank','Місце')}<b>#${bp}</b></div><div>${bi('Дней в топ-10','Days in top 10','Днів у топ-10')}<b>${d}</b></div><div>${bi('Страна','Country','Країна')}<b>${c}</b></div></div>`;
+  say('✓ '+bi('Готово','Done','Готово'))}};tick()}
+const red=matchMedia('(prefers-reduced-motion: reduce)').matches;
+btn.onclick=go;
+if('IntersectionObserver' in window){const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();go()}},{threshold:.4});o.observe(document.getElementById('chk'))}else go();}
 
 /* phone list: auto-scroll, pauses while the visitor scrolls it */
 {const pl=document.querySelector('.plist');let hold=0,acc=0;const stop=()=>hold=performance.now()+2500;
