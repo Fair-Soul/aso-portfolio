@@ -148,6 +148,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-off
 .fan .poster b{font-size:clamp(40px,4vw,64px);letter-spacing:-.04em;line-height:1;color:var(--lime)}
 .fan .poster em{font-style:normal;font-weight:700;font-size:20px}
 .fan .poster small{font:500 11px "Martian Mono",monospace;opacity:.75;letter-spacing:.04em}
+.fan .poster.vid{background:#0B2E7A;padding:0}.fan .poster video{width:100%;height:100%;object-fit:cover;display:block}
 .fan img{width:100%;height:100%;object-fit:cover;display:block}
 .pos{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .pos .n{font:600 15px "Martian Mono",monospace;background:var(--orange);color:var(--deep);padding:4px 10px;border-radius:8px}
@@ -397,7 +398,7 @@ const wins=[['chicken road','IT'],['1xbet','KZ'],['bet365','BR'],['superbet','BR
 const tick=wins.map(([k,c])=>`<span><b>#1</b>${k}<i>${c}</i></span>`).join('');
 document.getElementById('ticker').innerHTML=tick+tick;
 
-const poster=()=>`<span class="poster"><img src="${IMG+M[445][0]}=w256-h256" alt="" onerror="this.remove()"><b>#1</b><em>1xbet</em><small>Google Play</small></span>`;
+const poster=()=>`<span class="poster vid"><video src="img/1xbet.mp4" poster="img/1xbet-poster.webp" muted loop playsinline autoplay preload="metadata"></video></span>`;
 const shots=id=>id==='vpn'?[1,2,3].map(n=>`img/vpn-${n}.webp`):M[id].slice(1,4).map(u=>IMG+u+'=h480');
 const F=[
  ...[447,445].map(id=>{const [,n,k,bp,one,d,m]=all.find(x=>x[0]===id);return {id,n,sub:BR[id]||k,rank:nC(one.length),geo:one,a:[bi('Дней в топ-10','Days in top 10'),d],b:[bi('Срок жизни','Lifetime'),mo(m)]}}),
