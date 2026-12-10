@@ -308,6 +308,8 @@ const M={
 8668:['FzOgCiZoo1hldg0dI6usF2FHjqfEyLWPEKbO_-0A-RdV8Ss9PyRPWWuQh8DmMz0fnKwwxTx5BoSnSzmBrKzO'],
 449:['NXYENmlttaItzoMQrgkjfrYETu5dEJWGR_qgIUBbjMdC8jlkgEBz9Zj9BcERADWWF0mI9ug6l803q1rdN2L9_g'],
 5149:['CbaXsqKGvZCRYh7l5OawYaT9m2zIbauOmXus_6OMo5ezNR1jcipayZ-JbVhuxxmev6V8gP3er9okeRHBE8kY']};
+M.ai=['YKfKfhTyk-1VldUiLInRnGWQf3g1KtGK3xrBRUSsEtMAi9Nib5FumQ3GQB25nRYDx8Gynr_bCe-xMgmRBSTk-Q'];M.led=['Ui3IMSNg5Nf0dLn8GWoUNEw5p0Ku1Cf2yeIQxmjQYvtOXXwmZ4RU0eRC7VbZO2aj9LzAO7CJMCMfBNeECXNt6Q'];M.qr=['GwtXAPMbIpQyxh4prD3fo2rc6_6UJ9asgVJSSaNG-D4RY9klqxtLsQjuGKJeiltGEHLOtLyyCXNbnrHURnDv'];
+const ADV=['vpn','ai','led','qr'];
 const PKG={445:'com.turntrack.shiftpilot.the.chh',447:'com.sandwich.shy.my.mm',810:'com.evolution.desk.the.cvc',4612:'com.pop.pattern.my.chh',5123:'com.speak.sea.the.let.scc',5258:'com.verse.wrinkle.jfc',446:'com.boredom.dispel.tasking.cf',261:'com.timeline.trace.mood.my.cx',448:'com.letters.in.lost.spy.word.cc',846:'com.colors.the.sort.quest.color.ccmbc',4935:'com.alerts.health.formula.vitamin.cbc',8075:'com.bingo.generation.the.fys',5149:'com.solver.riddles.math.sequence.ghf'};
 const COL=['var(--lime)','var(--orange)','var(--lilac)'];
 const LOC={vpn:'ic-vpn',4938:'ic-slots',8075:'ic-tower',olympus:'ic-olympus'};
@@ -333,8 +335,8 @@ const all=[
 const mo=m=>m?bi(m+(m<5?' месяца':' месяцев'),m+' months',m+(m<5?' місяці':' місяців')):'—';
 const nC=n=>bi(n===1?'в 1 стране':'в '+n+' странах',n===1?'in 1 country':'in '+n+' countries',n===1?'в 1 країні':'у '+n+' країнах');
 
-const mine=[[448, "Chicken Road 2", "#1 IT", 1], [5258, "Superbet", "#1 BR", 0], [4612, "bet365", "#1 IT", 0], [4935, "Betano", "#2 AR", 0], [445, "1xBet", "#1 KZ", 0], [5149, "Ставки на спорт", "#3 KZ", 0], [4938, "Игровые автоматы", "", 0], [8075, "Tower Rush", "#2 IT", 0], ["olympus", "Gates of Olympus", "", 0], [8668, "Mercado Casino", "", 0], [449, "Olymp Trade", "#3 ID", 0], ["vpn", "ВПН для Телеграма", "#1 RU", 0]];
-const prow=mine.map(([id,n,r,t],i)=>`<div class="res${t?' top1':''}">${icon(id,n,i)}<div><b>${n}</b><small>${id==='vpn'?bi('консультировал','advised','консультував'):'Google Play'}</small></div>${r?`<span class="rank${t?'':' mut'}">${r}</span>`:''}</div>`).join('');
+const mine=[[448, "Chicken Road 2", "#1 IT", 1], [5258, "Superbet", "#1 BR", 0], [4612, "bet365", "#1 IT", 0], [4935, "Betano", "#2 AR", 0], [445, "1xBet", "#1 KZ", 0], [5149, "Ставки на спорт", "#3 KZ", 0], [4938, "Игровые автоматы", "", 0], [8075, "Tower Rush", "#2 IT", 0], ["olympus", "Gates of Olympus", "", 0], [8668, "Mercado Casino", "", 0], [449, "Olymp Trade", "#3 ID", 0], ["vpn", "ВПН для Телеграма", "#1 RU", 0], ["ai", "AI Video Maker: Cora", "", 0], ["led", "RGB LED Controller", "", 0], ["qr", "Scan QR: QR Code Maker", "", 0]];
+const prow=mine.map(([id,n,r,t],i)=>`<div class="res${t?' top1':''}">${icon(id,n,i)}<div><b>${n}</b><small>${ADV.includes(id)?bi('консультировал','advised','консультував'):'Google Play'}</small></div>${r?`<span class="rank${t?'':' mut'}">${r}</span>`:''}</div>`).join('');
 document.getElementById('plist').innerHTML=prow+prow;
 
 const wins=[['chicken road','IT'],['1xbet','KZ'],['bet365','BR'],['superbet','BR'],['quotex','ID'],['pocket option','US'],['chicken road','DE'],['1xbet','UZ'],['bet365','IT'],['chicken road','ES'],['1xbet','CO'],['pocket option','DE'],['chicken road','FR'],['1xbet','EG']];
